@@ -1,0 +1,162 @@
+/* Fontes no próprio site (licenças em fonts/) */
+@font-face { font-family: Anton; src: url(fonts/anton-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Satoshi; font-weight: 400; src: url(fonts/satoshi-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Satoshi; font-weight: 700; src: url(fonts/satoshi-700.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; src: url(fonts/plexmono-500.woff2) format("woff2"); font-display: swap; }
+
+/* Cores do Figma (variáveis Tema escuro / Tema claro) */
+:root {
+  --fundo: #0e2544; --superficie: #15325a; --tinta: #e6edf7; --tinta-suave: #a8bad4;
+  --linha: rgb(230 237 247 / .28); --grade: rgb(230 237 247 / .09); --destaque: #ff9a4d;
+  color-scheme: dark;
+}
+:root[data-tema="claro"] {
+  --fundo: #eef0ea; --superficie: #fafaf6; --tinta: #1b3563; --tinta-suave: #4f6385;
+  --linha: rgb(27 53 99 / .28); --grade: rgb(27 53 99 / .1); --destaque: #b93a0b;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--fundo); -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh; color: var(--tinta); font: 400 1rem/1.35 Satoshi, system-ui, sans-serif;
+  /* papel milimetrado: linhas a cada 26 px */
+  background:
+    linear-gradient(var(--grade) 1px, transparent 1px) 0 0 / 26px 26px,
+    linear-gradient(90deg, var(--grade) 1px, transparent 1px) 0 0 / 26px 26px,
+    var(--fundo);
+  max-width: 430px; margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 18px; overflow-wrap: break-word;
+}
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 3px; border-radius: 6px; }
+svg { width: 1.25rem; height: 1.25rem; flex: none; display: block; }
+h1, h2 { font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; }
+.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; font-size: .656rem; letter-spacing: .12em; color: var(--tinta-suave); }
+.suave { color: var(--tinta-suave); }
+a, button, .pix { transition: border-color .15s, background-color .15s, transform .15s; }
+
+/* Barra de cima */
+.topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.controles { display: flex; gap: 6px; }
+.controles button {
+  width: 2.25rem; height: 2.25rem; min-width: 36px; min-height: 36px; border-radius: 50%;
+  background: var(--superficie); border: 1px solid var(--linha);
+  font: 500 .75rem "IBM Plex Mono", ui-monospace, monospace; display: grid; place-items: center;
+}
+.controles button:hover { border-color: var(--destaque); }
+.controles button:disabled { opacity: .45; cursor: default; }
+.bola { width: .8rem; height: .8rem; border: 1.5px solid currentColor; border-radius: 50%; }
+:root[data-tema="claro"] .bola { background: currentColor; }
+
+/* Celular: uma coluna, na ordem da especificação */
+main, .coluna { display: contents; }
+.apresentacao { order: 1; } .cota { order: 2; } .trabalhos { order: 3; } .links { order: 4; }
+#drive { order: 5; } #ferramentas { order: 6; } .pix { order: 7; } #trajetoria { order: 8; }
+.carimbo { order: 9; }
+
+.cartao { background: var(--superficie); border: 1px solid var(--linha); border-radius: 12px; }
+
+/* Apresentação, com as alças laranja de "objeto selecionado" nos cantos */
+.apresentacao { position: relative; border-radius: 20px; padding: 24px 20px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.alca { position: absolute; width: 6px; height: 6px; background: var(--fundo); border: 1.25px solid var(--destaque); }
+.alca.a1 { top: -4px; left: -4px; } .alca.a2 { top: -4px; right: -4px; } .alca.a3 { bottom: -4px; left: -4px; } .alca.a4 { bottom: -4px; right: -4px; }
+#rotulo .alca { width: 5px; height: 5px; }
+#rotulo .a1 { top: -3.5px; left: -3.5px; } #rotulo .a2 { top: -3.5px; right: -3.5px; } #rotulo .a3 { bottom: -3.5px; left: -3.5px; } #rotulo .a4 { bottom: -3.5px; right: -3.5px; }
+.apresentacao img { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--destaque); object-fit: cover; background: var(--fundo); }
+h1 { font-size: 1.875rem; line-height: 1.15; letter-spacing: .005em; }
+#linha { font-size: .875rem; max-width: 17rem; }
+.areas { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; font-size: .625rem; letter-spacing: .1em; }
+.areas li { border: 1px solid var(--linha); border-radius: 99px; padding: 4px 10px; }
+.atalhos { display: flex; gap: 10px; padding-top: 6px; }
+.atalhos > * { width: 2.75rem; height: 2.75rem; min-width: 44px; min-height: 44px; border-radius: 50%; border: 1px solid var(--linha); background: var(--fundo); display: grid; place-items: center; }
+.atalhos a:hover { border-color: var(--destaque); }
+
+/* Linha de cota com o rótulo LINKS · 10 */
+.cota { display: flex; align-items: center; gap: 10px; padding-top: 4px; }
+.cota::before, .cota::after { content: ""; flex: 1; height: 9px;
+  background: linear-gradient(var(--linha), var(--linha)) 0 50% / 100% 1px no-repeat; }
+.cota::before { border-left: 1px solid var(--tinta-suave); }
+.cota::after { border-right: 1px solid var(--tinta-suave); }
+#rotulo { position: relative; border: 1px solid var(--destaque); padding: 6px 16px; font: 400 1rem Anton, Impact, sans-serif; letter-spacing: .03em; color: var(--tinta); }
+
+/* Linhas com ícone, textos e seta */
+.linha-link { display: flex; align-items: center; gap: 12px; text-align: left; }
+.icone { width: 2.5rem; height: 2.5rem; flex: none; border-radius: 10px; background: var(--fundo); display: grid; place-items: center; }
+.textos { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.textos strong { font-size: .9375rem; font-weight: 700; }
+.textos small { font-size: .75rem; color: var(--tinta-suave); }
+.seta { display: flex; color: var(--tinta-suave); }
+.seta svg { width: 1.125rem; height: 1.125rem; }
+a:hover .seta { color: var(--destaque); }
+
+/* Meus trabalhos */
+.trabalhos { border: 1.5px solid var(--destaque); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.trabalhos .icone { background: var(--destaque); color: var(--fundo); }
+.trabalhos .textos strong { font-size: 1rem; }
+.trabalhos .textos small { font-size: .78rem; }
+.trabalhos .seta { color: var(--destaque); }
+.projetos { display: flex; gap: 8px; flex-wrap: wrap; }
+.projetos > * { flex: 1 1 5.5rem; min-height: 44px; border: 1px solid var(--linha); background: var(--fundo); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.projetos .principal { border: 1.5px solid var(--destaque); }
+.projetos .mono { font-size: .531rem; letter-spacing: .1em; }
+.projetos .principal .mono { color: var(--destaque); }
+.projetos strong { font-size: .8125rem; font-weight: 700; }
+.projetos a:hover { background: var(--superficie); }
+
+/* Links: 56 px de altura no mínimo */
+.links { display: flex; flex-direction: column; gap: 10px; }
+.links > * { min-height: 56px; background: var(--superficie); border: 1px solid var(--linha); border-radius: 14px; padding: 12px 14px 12px 12px; }
+.links a:hover { border-color: var(--destaque); }
+.links .secundario { opacity: .85; }
+
+/* Cartões de bloco */
+.bloco { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.cabecalho { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bloco h2 { font-size: 1rem; letter-spacing: .03em; color: var(--tinta-suave); }
+.selo { font-size: .625rem; white-space: nowrap; }
+.bloco > p { font-size: .8125rem; }
+.pastas { display: flex; flex-wrap: wrap; gap: 8px; }
+.pastas > * { border: 1px dashed var(--linha); border-radius: 6px; padding: 6px 10px; font-size: .75rem; display: flex; align-items: center; gap: 6px; }
+.pastas > *::before { content: ""; width: 10px; height: 8px; border-radius: 1.5px; background: var(--destaque); flex: none; }
+.pastas a { border-style: solid; }
+.ferramentas { display: flex; flex-direction: column; gap: 12px; }
+.ferramentas .textos strong { font-size: .875rem; }
+.inicial { width: 2rem; height: 2rem; flex: none; border-radius: 8px; border: 1px solid var(--linha); background: var(--fundo); display: grid; place-items: center; font-weight: 700; font-size: .875rem; }
+.ferramentas a:hover .inicial { border-color: var(--destaque); }
+
+/* "Em breve": visível, sem clique */
+.em-breve { cursor: default; }
+.atalhos .em-breve, .projetos .em-breve, .pastas .em-breve, .ferramentas .em-breve, .links .em-breve { opacity: .55; }
+
+/* Pix */
+.pix { border: 1px dashed var(--tinta-suave); border-radius: 14px; padding: 12px; }
+.copiar { background: var(--destaque); color: var(--fundo); border-radius: 99px; padding: 8px 12px; min-height: 36px; font: 500 .656rem "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .1em; white-space: nowrap; }
+.copiar:disabled { background: transparent; color: var(--tinta-suave); border: 1px solid var(--linha); cursor: default; }
+
+/* Trajetória */
+.etapa { display: flex; gap: 12px; }
+.etapa > .mono { width: 7.7em; flex: none; color: var(--destaque); font-size: .6875rem; letter-spacing: .02em; padding-top: 2px; }
+.etapa strong { display: block; font-size: .9375rem; font-weight: 700; }
+.etapa p { font-size: .8125rem; line-height: 1.4; color: var(--tinta-suave); margin-top: 2px; }
+
+/* Rodapé como carimbo de prancha */
+.carimbo { display: flex; border: 1px solid var(--linha); text-align: center; }
+.carimbo span { flex: 1; padding: 8px 4px; font-size: .5625rem; letter-spacing: .08em; }
+.carimbo span + span { border-left: 1px solid var(--linha); }
+.aviso { order: 10; text-align: center; font-size: .875rem; }
+.aviso a { text-decoration: underline; }
+
+/* Desktop: duas colunas */
+@media (min-width: 900px) {
+  body { max-width: 1280px; padding: 40px 96px; gap: 40px; }
+  main { display: grid; grid-template-columns: minmax(340px, 420px) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .coluna { display: flex; flex-direction: column; gap: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

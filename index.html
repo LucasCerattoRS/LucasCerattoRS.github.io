@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucas Ceratto Dagnese</title>
+<meta name="description" content="Projetista de móveis e programador CNC">
+<meta name="theme-color" content="#0e2544">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Lucas Ceratto Dagnese">
+<meta property="og:description" content="Projetista de móveis e programador CNC">
+<meta property="og:image" content="https://lucascerattors.github.io/foto.jpg">
+<meta property="og:url" content="https://lucascerattors.github.io/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="links.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script>
+  // Antes de pintar: tema e tamanho guardados (evita piscar). Padrão = escuro azul, não segue o sistema.
+  try {
+    if (localStorage.getItem('tema') === 'claro') document.documentElement.dataset.tema = 'claro';
+    var l = Number(localStorage.getItem('letra'));
+    if (l >= 85 && l <= 140) document.documentElement.style.fontSize = l + '%';
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topo">
+  <p class="mono">LCD · PRANCHA 01</p>
+  <div class="controles">
+    <button id="menor" type="button" aria-label="Diminuir a letra">A−</button>
+    <button id="maior" type="button" aria-label="Aumentar a letra">A+</button>
+    <button id="tema" type="button" aria-label="Trocar para o tema claro"><span class="bola" aria-hidden="true"></span></button>
+  </div>
+</header>
+<main>
+  <div class="coluna esquerda">
+    <section class="cartao apresentacao" aria-labelledby="nome">
+      <span aria-hidden="true" class="alca a1"></span><span aria-hidden="true" class="alca a2"></span><span aria-hidden="true" class="alca a3"></span><span aria-hidden="true" class="alca a4"></span>
+      <img src="foto.jpg" width="96" height="96" alt="Foto de Lucas Ceratto Dagnese">
+      <h1 id="nome">Lucas Ceratto Dagnese</h1>
+      <p id="linha" class="suave">Projetista de móveis e programador CNC</p>
+      <ul id="areas" class="areas mono"></ul>
+      <nav id="atalhos" class="atalhos" aria-label="Atalhos"></nav>
+    </section>
+    <div id="pix" class="pix linha-link"></div>
+    <section id="trajetoria" class="cartao bloco"></section>
+  </div>
+  <div class="coluna direita">
+    <div class="cota" aria-hidden="true"><span id="rotulo" class="mono"></span></div>
+    <section id="trabalhos" class="cartao trabalhos"></section>
+    <nav id="links" class="links" aria-label="Links"></nav>
+    <section id="drive" class="cartao bloco"></section>
+    <section id="ferramentas" class="cartao bloco"></section>
+  </div>
+</main>
+<footer class="carimbo mono"><span>LCD</span><span>REV. 12/12/2026</span><span>SEM RASTREADORES</span></footer>
+<noscript><p class="aviso">Ative o JavaScript para ver os links, ou acesse <a href="https://github.com/LucasCerattoRS">github.com/LucasCerattoRS</a>.</p></noscript>
+<script src="icones.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

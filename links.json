@@ -1,0 +1,53 @@
+{
+  "nome": "Lucas Ceratto Dagnese",
+  "linha": "Projetista de móveis e programador CNC",
+  "areas": ["PROJETO", "CNC", "CÓDIGO"],
+  "atalhos": [
+    { "icone": "instagram", "titulo": "Instagram", "url": "https://www.instagram.com/lucas.ceratto_/" },
+    { "icone": "whatsapp", "titulo": "WhatsApp", "url": "TROCAR" },
+    { "icone": "steam", "titulo": "Steam", "url": "https://steamcommunity.com/profiles/76561199059146517" }
+  ],
+  "trabalhos": {
+    "titulo": "Meus trabalhos",
+    "sub": "Projetos em destaque no GitHub",
+    "url": "https://github.com/LucasCerattoRS",
+    "projetos": [
+      { "titulo": "Horizonte", "url": "https://github.com/LucasCerattoRS/EstudosUFRGS", "principal": true },
+      { "titulo": "FinanWise", "url": "https://github.com/LucasCerattoRS/finanwise", "principal": true },
+      { "titulo": "ai-coop", "url": "https://github.com/LucasCerattoRS/ai-coop" }
+    ]
+  },
+  "links": [
+    { "icone": "linkedin", "titulo": "LinkedIn", "sub": "Carreira e experiência", "url": "https://www.linkedin.com/in/lucas-ceratto-dagnese-b404b439a/" },
+    { "icone": "github", "titulo": "GitHub", "sub": "Código e projetos", "url": "https://github.com/LucasCerattoRS" },
+    { "icone": "medium", "titulo": "Medium", "sub": "Artigos que escrevo", "url": "https://medium.com/@lukelucanolightknowledge" },
+    { "icone": "instagram", "titulo": "Instagram", "sub": "@lucas.ceratto_ · trabalho e processos", "url": "https://www.instagram.com/lucas.ceratto_/" },
+    { "icone": "instagram", "titulo": "Instagram pessoal", "sub": "@lucasceratt0", "url": "https://www.instagram.com/lucasceratt0/", "secundario": true }
+  ],
+  "drive": {
+    "titulo": "MATERIAIS ABERTOS · DRIVE",
+    "texto": "Redações, provas e questões para quem estuda para o ENEM e a UFRGS.",
+    "pastas": [
+      { "titulo": "Redações UFRGS", "url": "TROCAR" },
+      { "titulo": "Redações ENEM", "url": "TROCAR" },
+      { "titulo": "Provas UFRGS", "url": "TROCAR" },
+      { "titulo": "Provas ENEM", "url": "TROCAR" },
+      { "titulo": "Questões de matemática", "url": "TROCAR" },
+      { "titulo": "Artigos", "url": "TROCAR" }
+    ]
+  },
+  "ferramentas": [
+    { "titulo": "Glau", "sub": "Correção de redação com IA", "url": "https://www.glau.com.vc/" },
+    { "titulo": "Pingo AI", "sub": "Treino de inglês", "url": "https://pingo.ai/" },
+    { "titulo": "Alura", "sub": "Cursos de tecnologia", "url": "https://www.alura.com.br/" },
+    { "titulo": "RedaMil · Lucas Felpi", "sub": "Redações nota 1000, grátis", "url": "https://www.lucasfelpi.com.br/redamil" }
+  ],
+  "pix": { "chave": "TROCAR" },
+  "trajetoria": {
+    "titulo": "TRAJETÓRIA · MSUL MÓVEIS",
+    "etapas": [
+      { "quando": "2026 → HOJE", "titulo": "Engenharia do processo", "texto": "Adapto projetos novos à produção, faço programas CNC e gabaritos, e ajusto e opero as máquinas." },
+      { "quando": "2023 → 2026", "titulo": "RH e segurança do trabalho", "texto": "Folha e contracheques, faltas, exames com o SESMT, EPIs, admissões e campanhas internas." }
+    ]
+  }
+}
