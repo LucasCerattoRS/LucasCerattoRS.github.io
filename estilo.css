@@ -154,10 +154,35 @@ a:hover .seta { color: var(--destaque); }
 .aviso a { text-decoration: underline; }
 
 /* Desktop: duas colunas */
+/* Desktop: barra de cima e carimbo nas pontas, conteúdo no meio da tela */
 @media (min-width: 900px) {
-  body { max-width: 1480px; padding: 40px clamp(32px, 5vw, 96px); gap: 40px; }
-  main { display: grid; grid-template-columns: minmax(340px, 440px) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
-  .coluna { display: flex; flex-direction: column; gap: 18px; }
+  body { max-width: 1600px; min-height: 100vh; justify-content: center; padding: 24px clamp(24px, 3vw, 56px); gap: 20px; }
+  main { display: grid; gap: 16px clamp(20px, 2vw, 32px); align-content: center; align-items: start;
+    grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+    grid-template-areas: "esquerda meio" "direita meio"; }
+  .coluna { display: flex; flex-direction: column; gap: 14px; }
+  .esquerda { grid-area: esquerda; } .meio { grid-area: meio; } .direita { grid-area: direita; }
+  .apresentacao { padding: 20px 20px 18px; gap: 8px; }
+  .cota { padding-top: 0; }
+  .bloco { padding: 14px 16px; gap: 10px; }
+}
+/* Tela de notebook em diante: três colunas, tudo numa tela só */
+@media (min-width: 1200px) {
+  main { grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.15fr) minmax(0, 1.2fr); grid-template-areas: "esquerda meio direita"; }
+  .ferramentas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  /* as três colunas terminam na mesma linha, como numa prancha */
+  main { align-items: stretch; }
+  .apresentacao { flex: 1; justify-content: center; }
+  .direita { justify-content: space-between; }
+}
+/* notebook com pouca altura: aperta os espaços para continuar cabendo */
+@media (min-width: 1200px) and (max-height: 760px) {
+  body { padding-top: 16px; padding-bottom: 16px; gap: 14px; }
+  .coluna { gap: 10px; }
+  .links { gap: 8px; }
+  .apresentacao img { width: 84px; height: 84px; }
+  .trabalhos { padding: 12px 14px; gap: 10px; }
+  .bloco { padding: 12px 14px; gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

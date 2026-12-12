@@ -24,7 +24,7 @@
 <link rel="canonical" href="https://lucascerattors.github.io/">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="links.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 <script>
   // Antes de pintar: tema e tamanho guardados (evita piscar). Padrão = escuro azul, não segue o sistema.
   try {
@@ -54,12 +54,14 @@
       <nav id="atalhos" class="atalhos" aria-label="Atalhos"></nav>
     </section>
     <div id="pix" class="pix linha-link"></div>
-    <section id="trajetoria" class="cartao bloco"></section>
   </div>
-  <div class="coluna direita">
+  <div class="coluna meio">
     <div class="cota" aria-hidden="true"><span id="rotulo" class="mono"></span></div>
     <section id="trabalhos" class="cartao trabalhos"></section>
     <nav id="links" class="links" aria-label="Links" aria-busy="true"><p class="suave carregando">Carregando os links…</p></nav>
+  </div>
+  <div class="coluna direita">
+    <section id="trajetoria" class="cartao bloco"></section>
     <section id="drive" class="cartao bloco"></section>
     <section id="ferramentas" class="cartao bloco"></section>
   </div>
