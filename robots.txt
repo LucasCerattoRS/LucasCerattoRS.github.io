@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /antiga/
+
+Sitemap: https://lucascerattors.github.io/sitemap.xml

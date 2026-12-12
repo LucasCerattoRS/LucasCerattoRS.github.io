@@ -58,7 +58,8 @@ const cabecalho = (titulo, completo) => el('div', { class: 'cabecalho' }, el('h2
 /* ---------- Copiar (funciona também em http da rede local, sem navigator.clipboard) ---------- */
 async function copiar(texto) {
   if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(texto); return; }
-  const area = el('textarea', { readonly: true, 'aria-hidden': 'true', style: 'position:fixed;top:0;left:0;opacity:0' });
+  const area = el('textarea', { readonly: true, 'aria-hidden': 'true' });
+  area.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; // CSSOM: permitido pela CSP
   area.value = texto;
   document.body.append(area);
   area.select(); area.setSelectionRange(0, texto.length);
@@ -125,7 +126,7 @@ function montar(d) {
 
 fetch('links.json', { cache: 'no-cache' })
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(montar)
+  .then((d) => { montar(d); $('links').removeAttribute('aria-busy'); })
   .catch(() => {
     $('links').replaceChildren(el('p', { class: 'suave' }, 'Não consegui carregar os links. ',
       el('a', { href: 'https://github.com/LucasCerattoRS' }, 'Ver no GitHub')));

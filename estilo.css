@@ -161,3 +161,8 @@ a:hover .seta { color: var(--destaque); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Página 404 */
+.erro .apresentacao { order: 1; }
+.voltar { display: inline-flex; align-items: center; margin-top: 8px; }
+.carregando { padding: 8px 4px; }
