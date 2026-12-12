@@ -89,7 +89,8 @@ h1 { font-size: 1.875rem; line-height: 1.15; letter-spacing: .005em; }
 .textos { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .textos strong { font-size: .9375rem; font-weight: 700; }
 .textos small { font-size: .75rem; color: var(--tinta-suave); }
-.seta { display: flex; color: var(--tinta-suave); }
+.seta { display: flex; flex: none; color: var(--tinta-suave); }
+.atalho-icone { display: flex; }
 .seta svg { width: 1.125rem; height: 1.125rem; }
 a:hover .seta { color: var(--destaque); }
 

@@ -72,7 +72,7 @@ function montar(d) {
   $('nome').textContent = d.nome;
   $('linha').textContent = d.linha;
   $('areas').replaceChildren(...d.areas.map((a) => el('li', {}, a)));
-  $('atalhos').replaceChildren(...d.atalhos.map((a) => link(a.url, { 'aria-label': a.titulo, title: a.titulo }, icone(a.icone, 'seta'))));
+  $('atalhos').replaceChildren(...d.atalhos.map((a) => link(a.url, { 'aria-label': a.titulo, title: a.titulo }, icone(a.icone, 'atalho-icone'))));
 
   // atalhos + Meus trabalhos + linhas + Pix
   const total = d.atalhos.length + 1 + d.links.length + 1;
