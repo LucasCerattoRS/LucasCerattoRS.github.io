@@ -39,6 +39,10 @@ python3 -m http.server 8000 --bind 0.0.0.0
 
 No PC: http://localhost:8000. No celular (mesma rede Wi-Fi): `http://IP-DO-PC:8000` (o IP sai em `ip -4 -br addr`). Pela rede local o navegador não libera a área de transferência moderna; o botão COPIAR usa um método alternativo e, se mesmo assim falhar, mostra a chave na tela.
 
+## Depois de mudar CSS ou JS
+
+O GitHub Pages deixa o navegador guardar os arquivos por até 10 minutos. Ao mudar `estilo.css`, `app.js` ou `icones.js`, aumente o número em `?v=` nas linhas que carregam esses arquivos no `index.html` (e o do CSS no `404.html`). Assim quem já abriu a página recebe a versão nova logo. O `links.json` não precisa disso: ele é sempre buscado de novo.
+
 ## Publicar no GitHub Pages
 
 Repositório `LucasCerattoRS/LucasCerattoRS.github.io` (o nome precisa ser exatamente esse para o endereço ser `lucascerattors.github.io`).
