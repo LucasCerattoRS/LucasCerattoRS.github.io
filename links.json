@@ -30,12 +30,12 @@
     "projetos": [
       {
         "titulo": "Horizonte",
-        "url": "https://github.com/LucasCerattoRS/horizonte-estudos",
+        "url": "https://github.com/LucasCerattoRS/horizonte-vitrine",
         "principal": true
       },
       {
         "titulo": "FinanWise",
-        "url": "https://github.com/LucasCerattoRS/finan",
+        "url": "https://github.com/LucasCerattoRS/finanwise-app",
         "principal": true
       },
       {
