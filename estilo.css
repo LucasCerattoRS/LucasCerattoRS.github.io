@@ -17,14 +17,16 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--fundo); -webkit-text-size-adjust: 100%; }
-body {
-  min-height: 100vh; color: var(--tinta); font: 400 1rem/1.35 Satoshi, system-ui, sans-serif;
-  /* papel milimetrado: linhas a cada 26 px */
+/* papel milimetrado na tela inteira (no html, não no body, que tem largura máxima) */
+html {
+  min-height: 100%; -webkit-text-size-adjust: 100%;
   background:
     linear-gradient(var(--grade) 1px, transparent 1px) 0 0 / 26px 26px,
     linear-gradient(90deg, var(--grade) 1px, transparent 1px) 0 0 / 26px 26px,
     var(--fundo);
+}
+body {
+  min-height: 100vh; color: var(--tinta); font: 400 1rem/1.35 Satoshi, system-ui, sans-serif;
   max-width: 430px; margin: 0 auto;
   padding: max(20px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
   display: flex; flex-direction: column; gap: 18px; overflow-wrap: break-word;
@@ -153,8 +155,8 @@ a:hover .seta { color: var(--destaque); }
 
 /* Desktop: duas colunas */
 @media (min-width: 900px) {
-  body { max-width: 1280px; padding: 40px 96px; gap: 40px; }
-  main { display: grid; grid-template-columns: minmax(340px, 420px) minmax(0, 1fr); gap: 48px; align-items: start; }
+  body { max-width: 1480px; padding: 40px clamp(32px, 5vw, 96px); gap: 40px; }
+  main { display: grid; grid-template-columns: minmax(340px, 440px) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
   .coluna { display: flex; flex-direction: column; gap: 18px; }
 }
 
